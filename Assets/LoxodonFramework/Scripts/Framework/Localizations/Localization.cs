@@ -7,7 +7,7 @@ using Loxodon.Framework.Observables;
 
 namespace Loxodon.Framework.Localizations
 {
-    public class Localization
+    public class Localization : ILocalization
     {
         private const string DEFAULT_ROOT = "Localization";
         private static readonly object _lock = new object();
@@ -57,7 +57,7 @@ namespace Loxodon.Framework.Localizations
             this.Load();
         }
 
-        public CultureInfo CultureInfo
+        public virtual CultureInfo CultureInfo
         {
             get { return this.cultureInfo; }
             set
@@ -128,6 +128,23 @@ namespace Loxodon.Framework.Localizations
             }
         }
 
+        /// <summary>
+        /// Return a decorator localization containing every key from the current
+        /// localization that starts with the specified prefix.The prefix is
+        /// removed from the keys in the subset.
+        /// </summary>
+        /// <param name="prefix">The prefix used to select the localization.</param>
+        /// <returns>a subset localization</returns>
+        public virtual ILocalization Subset(string prefix)
+        {
+            return new SubsetLocalization(this, prefix);
+        }
+
+        /// <summary>
+        /// Whether the localization file contains this key
+        /// </summary>
+        /// <param name="key"></param>
+        /// <returns></returns>
         public virtual bool ContainsKey(string key)
         {
             return this.data.ContainsKey(key);
@@ -330,7 +347,7 @@ namespace Loxodon.Framework.Localizations
         /// </summary>
         /// <param name="key"></param>
         /// <returns></returns>
-        public DateTime GetDateTime(string key)
+        public virtual DateTime GetDateTime(string key)
         {
             return this.Get<DateTime>(key, new DateTime(0));
         }
@@ -341,7 +358,7 @@ namespace Loxodon.Framework.Localizations
         /// <param name="key"></param>
         /// <param name="defaultValue"></param>
         /// <returns></returns>
-        public DateTime GetDateTime(string key, DateTime defaultValue)
+        public virtual DateTime GetDateTime(string key, DateTime defaultValue)
         {
             return this.Get<DateTime>(key, defaultValue);
         }
