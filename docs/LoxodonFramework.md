@@ -649,19 +649,20 @@ LoxodonFramework是一个轻量级的MVVM(Model-View-ViewModel)框架，它是�
 
 #### 服务注册器(IServiceRegistry)
 
-服务注册负责注册和注销服务，它可以根据服务类型或者名称注册一个服务实例到容器中，也可以注册一个服务工厂到容器中，用户可以根据自己的需求来选择是否需要注册一个服务工厂，是创建一个单态的服务，还是每次都创建一个新的服务实例。
+服务注册负责注册和注销服务，它可以根据服务类型或者服务名称注册一个服务实例到容器中，也可以注册一个服务工厂到容器中，用户可以根据自己的需求来选择是否需要注册一个服务工厂，是创建一个单态的服务，还是每次都创建一个新的服务实例。
 
     IServiceContainer container = ...
     IBinder binder = ...
     IPathParser pathParser = ...
 
     //注册一个类型为IBinder的服务到容器中,可以通过container.Resolve<IBinder>() 或者
-    //container.Resolve("IBinder") 来访问这个服务，在容器中默认使用了IBinder.Name做为Key存储。
+    //container.Resolve("IBinder") 来访问这个服务，在容器中默认使用了typeof(IBinder).Name做为Key存储。   
     container.Register<IBinder>(binder);
 
-    //注册一个名为parser的IPathParser到容器中
-    //只能通过container.Resolve("parser")来访问这个服务
-    container.Register("parser",pathParser);
+    //如果需要注册多个IPathParser到容器中，请使用name参数区分
+    //在取值时通过name参数取值，如：container.Resolve("parser")
+    container.Register<IPathParser>("parser",pathParser);
+    container.Register<IPathParser>("parser2",pathParser2);
 
 #### 服务定位器(IServiceLocator)  
 
@@ -795,9 +796,9 @@ Perference除了扩展以上功能外，我还扩展了配置的作用域，如�
 | byte | 0 | 无符号byte，0-255 |
 | short | 0 | short类型 |
 | ushort | 0 | 无符号short类型 |
-| int | 0 | 整形 |
-| uint | 0 | 无符号整形 |
-| long | 0 | 长整形 |
+| int | 0 | 整型 |
+| uint | 0 | 无符号整型 |
+| long | 0 | 长整型 |
 | ulong | 0 | 无符号长整型 |
 | char | ‘’ | 字符类型 |
 | float | 0 | 单精度浮点类型 |
@@ -806,8 +807,8 @@ Perference除了扩展以上功能外，我还扩展了配置的作用域，如�
 | vector2 | (0,0) | Vector2类型,示例：(0,0) |
 | vector3 | (0,0,0) | Vector3类型，示例：(0,0,0) |
 | vector4 | (0,0,0) | Vector4类型，示例：(0,0,0,0)|
-| color | #000000 | Vector2类型，示例：#FF0000 |
-| rect | (0,0,0,0) | Rect类型，Rect(x,y,width,height) |
+| color | #000000 | Color类型，示例：#FF0000 |
+| rect | (0,0,0,0) | Rect类型，示例：(x,y,width,height) |
 | version | 1.0.0 | Version类型，示例：1.0.0 |
 
 #### 数组分隔符
@@ -942,13 +943,13 @@ XML 格式配置如下:
 
 #### XML特殊字符
 
-在XML的名称、属性和本文内容中，"<"、">"、"&"等字符是不能直接使用的，如果在一个XML标记中出现这些字符，XML的解析会报错，如果我们使用的内容必须包括这些字符，有两种解决方式，第一是使用转义字符，如前文中的三个字符可以使用"&amp;lt;"、"&amp;gt;"、"&amp;amp;"来替换。第二种方式是使用<![CDATA[]]>标记将文本内容包起来，比如<![CDATA[&lt;color=#FF0000&gt;This is a test.&lt;/color&gt;]]>，它表示的文本内容是“&lt;color=#FF0000&gt;This is a test &lt;/color&gt;”。一般来说推荐使用CDATA标记。
+在XML的名称、属性和本文内容中，"<"、">"、"&"等字符是不能直接使用的，如果在一个XML标记中出现这些字符，XML的解析会报错，如果我们使用的内容必须包括这些字符，有两种解决方式，第一是使用转义字符，如前文中的三个字符可以使用"&amp;lt;"、"&amp;gt;"、"&amp;amp;"来替换。第二种方式是使用&lt;![CDATA[]]&gt;标记将文本内容包起来，比如&lt;![CDATA[&lt;color=#FF0000&gt;This is a test.&lt;/color&gt;]]&gt;，它表示的文本内容是“&lt;color=#FF0000&gt;This is a test &lt;/color&gt;”。一般来说推荐使用&lt;![CDATA[]]&gt;标记。
 
 **转义字符表**
 
 ![](images/xml_special_chars.png)
 
-**转义字符或者<![CDATA[]]>示例**
+**转义字符或者&lt;![CDATA[]]&gt;示例**
 
     <?xml version="1.0" encoding="utf-8"?>
     <resources>
@@ -971,9 +972,9 @@ XML 格式配置如下:
 | byte | 0 | 无符号byte，0-255 |
 | short | 0 | short类型 |
 | ushort | 0 | 无符号short类型 |
-| int | 0 | 整形 |
-| uint | 0 | 无符号整形 |
-| long | 0 | 长整形 |
+| int | 0 | 整型 |
+| uint | 0 | 无符号整型 |
+| long | 0 | 长整型 |
 | ulong | 0 | 无符号长整型 |
 | char | ‘’ | 字符类型 |
 | float | 0 | 单精度浮点类型 |
@@ -983,8 +984,8 @@ XML 格式配置如下:
 | vector2 | (0,0) | Vector2类型,示例：(0,0) |
 | vector3 | (0,0,0) | Vector3类型，示例：(0,0,0) |
 | vector4 | (0,0,0) | Vector4类型，示例：(0,0,0,0)|
-| color | #000000 | Vector2类型，示例：#FF0000 |
-| rect | (0,0,0,0) | Rect类型，Rect(x,y,width,height) |
+| color | #000000 | Color类型，示例：#FF0000 |
+| rect | (0,0,0,0) | Rect类型，示例：(x,y,width,height) |
 
 #### 生成C#脚本
 
