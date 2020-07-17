@@ -2,15 +2,14 @@
 
 # Loxodon Framework Log4Net
 
-[![license](https://img.shields.io/badge/license-MIT-blue.png)](https://github.com/vovgou/loxodon-framework/blob/master/LICENSE)
-[![release](https://img.shields.io/badge/release-v1.0.0-blue.png)](https://github.com/vovgou/loxodon-framework/releases)
+[![license](https://img.shields.io/badge/license-MIT-blue.png)](https://github.com/vovgou/loxodon-framework/blob/master/LICENSE) [![release](https://img.shields.io/badge/release-v2.0.0-blue.png)](https://github.com/vovgou/loxodon-framework/releases)
 
 
 *Developed by Clark*
 
-Requires Unity 2019.3 or higher.
+Requires Unity 2018.4 or higher.
 
-This is a log plugin.It allows you to use Log4Net in the Unity3d.
+This is a plugin for the logging feature of Loxodon.Framework, which helps you use Log4Net in your Unity project.
 
 For tutorials,examples and support,please see the project.You can also discuss the project in the Unity Forums.
 
@@ -34,11 +33,11 @@ The version is compatible with MacOSX,Windows,Linux,IOS and Android etc.
 Requires [nodejs](https://nodejs.org/en/download/)'s npm and openupm-cli, if not installed please install them first.
 
     # Install openupm-cli,please ignore if it is already installed.
-    npm install -g openupm-cli 
-    
+    npm install -g openupm-cli
+
     #Go to the root directory of your project
     cd F:/workspace/New Unity Project
-    
+
     #Install loxodon-framework
     openupm add com.vovgou.loxodon-framework-log4net
 
@@ -69,13 +68,13 @@ Installing the framework in this way does not require nodejs and openm-cli.
 
 ### Install via git URL
 
-After Unity 2019.3.4f1 that support path query parameter of git package. You can add https://github.com/vovgou/loxodon-framework.git?path=Loxodon.Framework/Assets/LoxodonFramework#2.0.0-preview to Package Manager
+After Unity 2019.3.4f1 that support path query parameter of git package. You can add https://github.com/vovgou/loxodon-framework.git?path=Loxodon.Framework/Assets/LoxodonFramework to Package Manager
 
 Loxodon.Framework.Log4Net depends on Loxodon.Framework, please install Loxodon.Framework first.
 
-- Loxodon.Framework:  https://github.com/vovgou/loxodon-framework.git?path=Loxodon.Framework/Assets/LoxodonFramework#2.0.0-preview
+- Loxodon.Framework:  https://github.com/vovgou/loxodon-framework.git?path=Loxodon.Framework/Assets/LoxodonFramework
 
-- Loxodon.Framework.Log4Net: https://github.com/vovgou/loxodon-framework.git?path=Loxodon.Framework.Log4Net/Assets/LoxodonFramework/Log4Net#2.0.0-preview
+- Loxodon.Framework.Log4Net: https://github.com/vovgou/loxodon-framework.git?path=Loxodon.Framework.Log4Net/Assets/LoxodonFramework/Log4Net
 
 
 ![](docs/images/install_via_git.png)
@@ -126,10 +125,10 @@ Log4NetConfig.xml
     			  <param name="LevelMax" value="FATAL" />
     			</filter>
     		</appender>
-    	</log4net>	
+    	</log4net>
     </configuration>
 
-    
+
 Read Log4Net configuration file and create LogFactory.
 
     public class Log4NetManager : MonoBehaviour
@@ -162,7 +161,7 @@ Read Log4Net configuration file and create LogFactory.
             log4net.LogManager.Shutdown();
         }
     }
-    
+
 Usage example.
 
     public class Log4NetExample : MonoBehaviour
@@ -171,17 +170,17 @@ Usage example.
         void Start()
         {
             log = LogManager.GetLogger(typeof(Log4NetExample));
-            
+
             log.Debug("This is a debug test.");
         }
     }
-    
 
-    
+
+
 Open a Console in menu: Tools/Loxodon/Log4Net Console   
 
 ![](docs/images/log4net_menu.png)
-    
+
 ![](docs/images/log4net.png)
 
 ## Contact Us
