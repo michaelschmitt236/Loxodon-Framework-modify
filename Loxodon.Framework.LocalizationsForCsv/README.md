@@ -2,15 +2,14 @@
 
 # Loxodon Framework Localization For CSV
 
-[![license](https://img.shields.io/badge/license-MIT-blue.png)](https://github.com/cocowolf/loxodon-framework-localization-for-csv/blob/master/LICENSE)
-[![release](https://img.shields.io/badge/release-v1.0.0-blue.png)](https://github.com/cocowolf/loxodon-framework-localization-for-csv/releases)
+[![license](https://img.shields.io/badge/license-MIT-blue.png)](https://github.com/vovgou/loxodon-framework/blob/master/LICENSE) [![release](https://img.shields.io/badge/release-v1.0.0-blue.png)](https://github.com/vovgou/loxodon-framework/releases)
 
 
 *开发者 Clark*
 
-要求Unity 2018.4或者更高版本
+要求Unity 2018.4 或者更高版本
 
-本插件扩展了Localization的功能，支持使用CSV格式的本地化配置文件，配置文件格式如下。
+框架的本地化模块默认支持XML文件格式和Asset文件格式，本插件主要是扩展了Localization模块的功能，支持使用CSV格式的本地化配置文件，配置文件格式如下。
 
 - key：配置文件的key，不能为空，此列必须存在。
 - type：配置文件值的类型，此列必须存在。如：字符串类型 string ，整形数组 int-array
@@ -24,7 +23,11 @@
 **关于值的本地化查询规则是根据System.Globalization.CultureInfo类的TwoLetterISOLanguageName和Name字段来查询的。
 优先按CultureInfo.Name查询，如果不存在则使用CultureInfo.TwoLetterISOLanguageName查询，最后才会使用默认值，比如下图中，如果当前语言是zh-CN的话，优先使用zh-CN的配置，如果不存在zh-CN的列或者zh-CN配置为空，则使用zh列的配置，如果zh列不存在或者字段为空则使用默认列的配置。**
 
-![](LocalizationForCSV/Docs/csv.png)
+![](docs/csv.png)
+
+### 文件编码 ###
+
+ 如果文件中包含中文，请确保CSV文件使用UTF-8编码，否则在文件转换时可能出现乱码，使用WPS从excel文件导出为csv文件时，请重点检查编码格式是否为UTF-8编码(可以使用记事本或者EditPlus查看)。
 
 ### 支持的类型 ###
 
@@ -54,7 +57,7 @@
 
 ### 数组的表示 ###
 
-CSV配置和XML配置一样，支持所有基本数据类型，唯一不同的是CSV文件中使用逗号分隔符来支持数组类型，如下表所示。
+CSV配置和XML配置一样，支持所有基本数据类型，支持单元格内换行符，唯一不同的是CSV文件中使用逗号分隔符来支持数组类型，如下表所示。
 
 **注意：数组使用半角逗号分隔，在半角的双引号、单引号、小括号()、中括号[]、大括号{}、尖括号<>之间的逗号会被忽略，如数组的字符串中有逗号，请使用双引号或者单引号将字符串引起来,否则在数组分隔时会出错**
 
@@ -77,8 +80,71 @@ XML的配置文件和CSV的配置文件可以相互转换，但是对于数组�
 
 ![](docs/xml2csv2.png)
 
+### 文件示例 ###
+CSV原文件
+![](docs/csv_source.png)
+
+转换为XML文件格式后的中文本地化文件（魔兽世界、星际争霸、帝国时代后面的换行符仍然存在，只是不可见）。
+![](docs/csv2xml.png)
+
+## 安装
+
+自Loxodon.Framework 2.0版本开始，保留了原有的 *.unitypackage包发布方式，同时添加了UPM发布方式，此版本要求Unity 2018.4.2及以上版本，框架的目录结构进行了一些调整，以符合UPM格式要求。
+
+**安装注意：在中国区下载的Unity版本屏蔽了第三方仓库，会导致UPM包安装失败，咨询了Unity中国相关人员说是马上会放开，如果UPM方式安装失败请使用*.unitypackage文件安装或者使用非中国区的Unity版本**
+
+### 使用 OpenUPM 安装(推荐)
+
+[OpenUPM](https://openupm.com/) 是一个开源的UPM包仓库，它支持发布第三方的UPM包，它能够自动管理包的依赖关系，推荐使用它安装本框架.
+
+通过openupm命令安装包,要求[nodejs](https://nodejs.org/en/download/) and openupm-cli客户端的支持，如果没有安装请先安装nodejs和open-cli。
+
+    # 使用npm命令安装openupm-cli，如果已经安装请忽略.
+    npm install -g openupm-cli
+
+    #切换当前目录到项目的根目录
+    cd F:/workspace/New Unity Project
+
+    #安装 loxodon-framework
+    openupm add com.vovgou.loxodon-framework-localization-csv
+
+### 修改Packages/manifest.json文件安装
+
+通过修改manifest.json文件安装，不需要安装nodejs和openupm-cli客户端。在Unity项目根目录下找到Packages/manifest.json文件，在文件的scopedRegistries（没有可以自己添加）节点下添加第三方仓库package.openupm.com的配置，同时在dependencies节点下添加com.vovgou.loxodon-framework和com.vovgou.loxodon-framework-localization-csv的配置，保存后切换到Unity窗口即可完成安装。
+
+    {
+      "dependencies": {
+        ...
+        "com.unity.modules.xr": "1.0.0",
+        "com.vovgou.loxodon-framework-localization-csv": "2.0.0-preview"
+      },
+      "scopedRegistries": [
+        {
+          "name": "package.openupm.com",
+          "url": "https://package.openupm.com",
+          "scopes": [
+            "com.vovgou.loxodon-framework-localization-csv",
+            "com.vovgou.loxodon-framework",
+            "com.openupm"
+          ]
+        }
+      ]
+    }
+
+
+### 通过git URL安装
+
+Unity 2019.3.4f1及以上版本支持使用git URL安装. 如下图添加 https://github.com/vovgou/loxodon-framework.git?path=Loxodon.Framework.LocalizationsForCsv/Assets/LoxodonFramework/LocalizationsForCsv 地址到UPM管理器，耐性等待一段时间，下载完成后即安装成功。
+
+![](docs/install_via_git.png)
+
+### 通过 *.unitypackage 文件安装
+
+从以下地址下载 [Loxodon.Framework.LocalizationsForCsv2.x.x.unitypackage](https://github.com/vovgou/loxodon-framework/releases) 后,导入到你的项目中即完成安装.
+
+- [Releases](https://github.com/vovgou/loxodon-framework/releases)
 
 ## 联系方式
 邮箱: [yangpc.china@gmail.com](mailto:yangpc.china@gmail.com)   
-网站: [https://cocowolf.github.io/loxodon-framework/](https://cocowolf.github.io/loxodon-framework/)  
+网站: [https://vovgou.github.io/loxodon-framework/](https://vovgou.github.io/loxodon-framework/)  
 QQ群: 622321589 [![](https://pub.idqqimg.com/wpa/images/group.png)](https:////shang.qq.com/wpa/qunwpa?idkey=71c1e43c24900ee84aeffc76fb67c0bacddc3f62a516fe80eae6b9521f872c59)
