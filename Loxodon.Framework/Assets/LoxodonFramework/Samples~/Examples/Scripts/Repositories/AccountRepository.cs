@@ -36,11 +36,9 @@ namespace Loxodon.Framework.Examples
     public class AccountRepository : IAccountRepository
     {
         private Dictionary<string, Account> cache = new Dictionary<string, Account>();
-        private ICoroutineExecutor executor;
 
         public AccountRepository()
         {
-            executor = new CoroutineExecutor();
             Account account = new Account() { Username = "test", Password = "test", Created = DateTime.Now };
             cache.Add(account.Username, account);
         }

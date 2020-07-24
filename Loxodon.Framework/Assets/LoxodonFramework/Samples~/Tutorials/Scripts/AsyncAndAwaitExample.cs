@@ -46,9 +46,10 @@ namespace Loxodon.Framework.Tutorials
             await Task.Delay(1000);
             Debug.Log("Delay  End");
 
-            UnityWebRequest www = UnityWebRequest.Get("http://www.baidu.com");
-            await www.SendWebRequest();
-            Debug.Log(www.downloadHandler.text);
+            UnityWebRequest www = await UnityWebRequest.Get("http://www.baidu.com").SendWebRequest();
+
+            if (!www.isHttpError && !www.isNetworkError)
+                Debug.Log(www.downloadHandler.text);
 
             int result = await Calculate();
             Debug.LogFormat("Calculate Result = {0} Calculate Task End,Current Thread ID:{1}", result, Thread.CurrentThread.ManagedThreadId);
