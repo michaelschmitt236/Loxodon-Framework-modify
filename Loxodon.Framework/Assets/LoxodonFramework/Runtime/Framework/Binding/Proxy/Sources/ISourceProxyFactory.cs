@@ -22,8 +22,6 @@
  * SOFTWARE.
  */
 
-using Loxodon.Framework.Binding.Paths;
-
 namespace Loxodon.Framework.Binding.Proxy.Sources
 {
     public interface ISourceProxyFactory
