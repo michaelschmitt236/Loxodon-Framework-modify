@@ -24,6 +24,7 @@
 
 using Loxodon.Framework.Interactivity;
 using System;
+using UnityEngine;
 
 namespace Loxodon.Framework.Binding.Proxy.Targets
 {
@@ -33,7 +34,13 @@ namespace Loxodon.Framework.Binding.Proxy.Targets
 
         public InteractionTargetProxy(object target, IInteractionAction interactionAction) : base(target)
         {
-            this.handler = interactionAction.OnRequest;
+            this.handler = (sender, args) =>
+            {
+                if (target is Behaviour behaviour && !behaviour.isActiveAndEnabled)
+                    return;
+
+                interactionAction.OnRequest(sender, args);
+            };
         }
 
         public override Type Type { get { return typeof(EventHandler<InteractionEventArgs>); } }
