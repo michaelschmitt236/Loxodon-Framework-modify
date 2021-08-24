@@ -30,6 +30,7 @@ namespace Loxodon.Framework.Net.Connection
 {
     public class TaskTimeoutOrCompletionSource<TResult> : TaskCompletionSource<TResult>
     {
+
         private long endTime;
         private CancellationToken cancellationToken;
         public TaskTimeoutOrCompletionSource(int timeoutMilliseconds, CancellationToken cancellationToken)
