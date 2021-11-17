@@ -26,13 +26,28 @@ using System;
 
 namespace Loxodon.Framework.ObjectPool
 {
-    public interface IObjectPool<T> : IDisposable where T : class
+    public interface IObjectPool : IDisposable
     {
         /// <summary>
         /// Gets an object from the pool if one is available, otherwise creates one.
         /// </summary>
         /// <returns></returns>
-        T Allocate();
+        object Allocate();
+
+        /// <summary>
+        /// Return an object to the pool,if the number of objects in the pool is greater than or equal to the maximum value, the object is destroyed.
+        /// </summary>
+        /// <param name="obj"></param>
+        void Free(object obj);
+    }
+
+    public interface IObjectPool<T> : IObjectPool, IDisposable where T : class
+    {
+        /// <summary>
+        /// Gets an object from the pool if one is available, otherwise creates one.
+        /// </summary>
+        /// <returns></returns>
+        new T Allocate();
 
         /// <summary>
         /// Return an object to the pool,if the number of objects in the pool is greater than or equal to the maximum value, the object is destroyed.
