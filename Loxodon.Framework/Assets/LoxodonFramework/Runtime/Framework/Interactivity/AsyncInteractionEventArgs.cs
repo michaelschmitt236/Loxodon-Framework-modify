@@ -22,7 +22,6 @@
  * SOFTWARE.
  */
 
-using System;
 using System.Threading.Tasks;
 
 namespace Loxodon.Framework.Interactivity
@@ -40,5 +39,4 @@ namespace Loxodon.Framework.Interactivity
 
         public TaskCompletionSource<object> Source { get; }
     }
-
 }

@@ -78,15 +78,8 @@ namespace Loxodon.Framework.Views.InteractionActions
                 {
                     window.SetDataContext(viewModel);
                 }
-
-                //EventHandler handler = null;
-                //handler = (sender, eventArgs) =>
-                //{
-                //    window.OnDismissed -= handler;
-                //    callback?.Invoke();
-                //};
+                                
                 window.Create();
-                //window.OnDismissed += handler;
                 window.WaitDismissed().Callbackable().OnCallback((r) =>
                 {
                     callback?.Invoke();
