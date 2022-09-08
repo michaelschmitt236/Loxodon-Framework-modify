@@ -22,9 +22,11 @@
  * SOFTWARE.
  */
 
+using System.Threading.Tasks;
+
 namespace Loxodon.Framework.Views
 {
-    public interface IDialog 
+    public interface IDialog
     {
         /// <summary>
         /// Show the dialog box.
@@ -43,5 +45,12 @@ namespace Loxodon.Framework.Views
         /// </summary>
         /// <returns></returns>
         object WaitForClosed();
+
+        ///// <summary>
+        ///// Suspend the coroutine,until the dialog box closed.
+        ///// </summary>
+        ///// <typeparam name="TResult"></typeparam>
+        ///// <returns></returns>
+        //Task<TResult> WaitForClosed<TResult>();
     }
 }
