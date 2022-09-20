@@ -14,7 +14,11 @@
 
 Requires Unity 2018.4 or higher.
 
-This is a plugin for static weaving code that integrates "[PropertyChanged.Fody](https://github.com/Fody/PropertyChanged)" into a Unity project, it can inject code which raises the PropertyChanged event into property setters of classes which implement "INotifyPropertyChanged".
+This is a plugin for static weaving code that integrates [Fody](https://github.com/Fody/Fody) into a Unity project.
+
+[PropertyChanged.Fody](https://github.com/Fody/PropertyChanged)：Injects code which raises the PropertyChanged event, into property setters of classes which implement INotifyPropertyChanged.
+
+[ToString.Fody](https://github.com/Fody/ToString)：Generates ToString method from public properties for class decorated with a [ToString] Attribute.
 
 ## Installation
 
@@ -30,8 +34,11 @@ Requires [nodejs](https://nodejs.org/en/download/)'s npm and openupm-cli, if not
     #Go to the root directory of your project
     cd F:/workspace/New Unity Project
 
-    #Install loxodon-framework-fody
-    openupm add com.vovgou.loxodon-framework-fody
+    #Install loxodon-framework-fody-propertychanged
+    openupm add com.vovgou.loxodon-framework-fody-propertychanged
+
+    #Install loxodon-framework-fody-tostring
+    openupm add com.vovgou.loxodon-framework-fody-tostring
 
 ### Install via Packages/manifest.json
 
@@ -43,7 +50,9 @@ Installing the framework in this way does not require nodejs and openm-cli.
       "dependencies": {
         ...
         "com.unity.modules.xr": "1.0.0",
-        "com.vovgou.loxodon-framework-fody": "2.4.0"
+        "com.vovgou.loxodon-framework-fody": "2.4.9",
+        "com.vovgou.loxodon-framework-fody-propertychanged": "2.4.9",
+        "com.vovgou.loxodon-framework-fody-tostring": "2.4.9"
       },
       "scopedRegistries": [
         {
@@ -56,30 +65,6 @@ Installing the framework in this way does not require nodejs and openm-cli.
         }
       ]
     }
-
-### Install via git URL
-
-After Unity 2019.3.4f1 that support path query parameter of git package. You can add https://github.com/vovgou/loxodon-framework.git?path=Loxodon.Framework/Assets/LoxodonFramework to Package Manager
-
-Loxodon.Framework.Fody depends on Loxodon.Framework, please install Loxodon.Framework first.
-
-- Loxodon.Framework:  https://github.com/vovgou/loxodon-framework.git?path=Loxodon.Framework/Assets/LoxodonFramework
-
-- Loxodon.Framework.Fody: https://github.com/vovgou/loxodon-framework.git?path=Loxodon.Framework.Fody/Assets/LoxodonFramework/Fody
-
-
-![](docs/images/install_via_git.png)
-
-### Install via *.unitypackage file
-
-Download Loxodon.Framework.unitypackage and Loxodon.Framework.Fody.unitypackage, import them into your project.
-
-- [Releases](https://github.com/vovgou/loxodon-framework/releases)
-
-## English manual
-
-- [HTML](https://github.com/vovgou/loxodon-framework/blob/master/docs/LoxodonFramework_en.md)
-- [PDF](https://github.com/vovgou/loxodon-framework/blob/master/docs/LoxodonFramework_en.pdf)
 
 ## Quick Start
 
