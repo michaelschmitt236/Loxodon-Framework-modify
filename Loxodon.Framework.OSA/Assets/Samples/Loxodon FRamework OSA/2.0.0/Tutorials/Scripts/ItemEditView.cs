@@ -23,12 +23,13 @@
  */
 
 using Loxodon.Framework.Binding;
+using Loxodon.Framework.Views;
 using UnityEngine;
 using UnityEngine.UI;
 
 namespace Loxodon.Framework.Tutorials.OSA
 {
-    public class ItemEditView : MonoBehaviour
+    public class ItemEditView : UIView
     {
         public InputField titleInput;
         public Text title;
@@ -41,7 +42,7 @@ namespace Loxodon.Framework.Tutorials.OSA
             set { this.SetDataContext(value); }
         }
 
-        protected void Start()
+        protected override void Start()
         {
             var bindingSet = this.CreateBindingSet<ItemEditView, ItemViewModel>();
             bindingSet.Bind(titleInput).For(v => v.text,v=>v.onEndEdit).To(vm => vm.Title);
