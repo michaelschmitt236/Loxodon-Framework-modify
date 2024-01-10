@@ -23,15 +23,14 @@
  */
 
 using System;
-using System.Text;
 using TMPro;
 using UnityEngine;
+using static Loxodon.Framework.Views.TextMeshPro.IFormattableText;
 
 namespace Loxodon.Framework.Views.TextMeshPro
 {
-    public class FormattableTextMeshProUGUI : TextMeshProUGUI
-    {
-        internal static StringBuilder BUFFER = new StringBuilder();
+    public class FormattableTextMeshProUGUI : TextMeshProUGUI, IFormattableText
+    {       
         [SerializeField]
         protected string m_Format = "{0}";
         [SerializeField]
@@ -47,6 +46,12 @@ namespace Loxodon.Framework.Views.TextMeshPro
         {
             get { return this.m_ParameterCount; }
             set { this.m_ParameterCount = value; }
+        }
+
+        public Parameters Parameters
+        {
+            get { return m_Parameters; }
+            set { this.m_Parameters = value; }
         }
 
         //protected override void OnEnable()
