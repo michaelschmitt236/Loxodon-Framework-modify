@@ -31,5 +31,7 @@ namespace Loxodon.Framework.Binding.Registry
         V Find(K key, V defaultValue);
 
         void Register(K key, V value);
+
+        void Unregister(K key);
     }
 }
